@@ -48,7 +48,25 @@ public class BackpackMenu extends UContainerMenu {
 	
 	@Override
 	public void broadcastChanges() {
+		saveBackpackInventory();
 		super.broadcastChanges();
+	}
+	
+	@Override
+	public void broadcastFullState() {
+		// Called instead of broadcastChanges when a click packet arrives with an outdated state id
+		saveBackpackInventory();
+		super.broadcastFullState();
+	}
+	
+	@Override
+	public void removed(Player player) {
+		super.removed(player);
+		// The menu can be closed in the same tick as the last click, before broadcastChanges ran again
+		saveBackpackInventory();
+	}
+	
+	private void saveBackpackInventory() {
 		if (backpackInventory instanceof final BackpackInventory inventory) {
 			inventory.writeItemStack();
 		}

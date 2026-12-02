@@ -26,6 +26,13 @@ public class BackpackInventory extends SimpleContainer {
 		}
 	}
 	
+	@Override
+	public void setChanged() {
+		super.setChanged();
+		// Persist every change immediately so the backpack stack never holds stale contents
+		writeItemStack();
+	}
+	
 	public void writeItemStack() {
 		final ItemContainerContents component = ItemContainerContents.fromItems(getItems());
 		stack.set(UsefulBackpacksDataComponentTypes.BACKPACK_COMPONENT.get(), component);
