@@ -1,6 +1,6 @@
 package info.u_team.useful_backpacks.menu;
 
-import info.u_team.u_team_core.menu.UContainerMenu;
+import info.u_team.useful_backpacks.core.UContainerMenu;
 import info.u_team.useful_backpacks.api.Backpack;
 import info.u_team.useful_backpacks.init.UsefulBackpacksMenuTypes;
 import info.u_team.useful_backpacks.inventory.BackpackInventory;

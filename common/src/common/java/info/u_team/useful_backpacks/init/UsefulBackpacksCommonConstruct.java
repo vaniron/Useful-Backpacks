@@ -1,19 +1,15 @@
 package info.u_team.useful_backpacks.init;
 
-import info.u_team.u_team_core.api.construct.Construct;
-import info.u_team.u_team_core.api.construct.ModConstruct;
-import info.u_team.useful_backpacks.UsefulBackpacksReference;
-
-@Construct(modid = UsefulBackpacksReference.MODID)
-public class UsefulBackpacksCommonConstruct implements ModConstruct {
+public class UsefulBackpacksCommonConstruct {
 	
-	@Override
-	public void construct() {
-		UsefulBackpacksBlocks.register();
-		UsefulBackpacksCreativeTabs.registerMod();
-		UsefulBackpacksMenuTypes.register();
-		UsefulBackpacksItems.register();
-		UsefulBackpacksRecipeSerializers.register();
+	public static void construct() {
+		// Data components first, the items reference them in their default properties
 		UsefulBackpacksDataComponentTypes.register();
+		UsefulBackpacksBlocks.register();
+		UsefulBackpacksItems.register();
+		UsefulBackpacksMenuTypes.register();
+		UsefulBackpacksRecipeSerializers.register();
+		UsefulBackpacksCreativeTabs.registerMod();
 	}
+	
 }

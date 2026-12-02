@@ -5,12 +5,11 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import info.u_team.u_team_core.gui.elements.ScrollableList;
-import info.u_team.u_team_core.util.RegistryUtil;
-import info.u_team.u_team_core.util.ResourceLocationUtil;
+import info.u_team.useful_backpacks.core.CoreUtil;
+import info.u_team.useful_backpacks.core.client.ScrollableList;
 import info.u_team.useful_backpacks.menu.TagFilterMenu;
 import io.netty.buffer.Unpooled;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -60,14 +59,14 @@ public class TagFilterTagList extends ScrollableList<TagFilterTagListEntry> {
 	}
 	
 	private void updateEntries(Predicate<ResourceLocation> predicate) {
-		final List<ResourceLocation> list = RegistryUtil.getBuiltInRegistry(Registries.ITEM).asLookup().listTagIds().filter(tagKey -> predicate.test(tagKey.location())).map(TagKey::location).collect(Collectors.toList());
-		Collections.sort(list, ResourceLocationUtil.nameSpacedComparator());
+		final List<ResourceLocation> list = BuiltInRegistries.ITEM.asLookup().listTagIds().filter(tagKey -> predicate.test(tagKey.location())).map(TagKey::location).collect(Collectors.toList());
+		Collections.sort(list, CoreUtil.nameSpacedComparator());
 		
 		final TagFilterTagListEntry selected = getSelected();
 		clearEntries();
 		setScrollAmount(0);
 		list.forEach(tag -> {
-			final TagFilterTagListEntry entry = new TagFilterTagListEntry(tag);
+			final TagFilterTagListEntry entry = new TagFilterTagListEntry(this, tag);
 			addEntry(entry);
 			
 			if (selected != null && selected.getTag().equals(tag)) {

@@ -2,8 +2,9 @@ package info.u_team.useful_backpacks.item;
 
 import java.util.List;
 
-import info.u_team.u_team_core.util.MenuUtil;
-import info.u_team.u_team_core.util.TooltipCreator;
+import info.u_team.useful_backpacks.core.DropRestrictedItem;
+import info.u_team.useful_backpacks.core.MenuUtil;
+import info.u_team.useful_backpacks.core.CoreUtil;
 import info.u_team.useful_backpacks.UsefulBackpacksReference;
 import info.u_team.useful_backpacks.component.TagFilterComponent;
 import info.u_team.useful_backpacks.init.UsefulBackpacksDataComponentTypes;
@@ -19,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-public class TagFilterItem extends FilterItem {
+public class TagFilterItem extends FilterItem implements DropRestrictedItem {
 	
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
@@ -68,13 +69,13 @@ public class TagFilterItem extends FilterItem {
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		if (!isUsable(stack)) {
-			tooltip.add(TooltipCreator.create(this, "not_configured", 0).withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
-			tooltip.add(TooltipCreator.create(this, "not_configured", 1, TooltipCreator.create(UsefulBackpacksReference.MODID, "click", "right_click", 0).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(CoreUtil.tooltip(this, "not_configured", 0).withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+			tooltip.add(CoreUtil.tooltip(this, "not_configured", 1, CoreUtil.tooltip(UsefulBackpacksReference.MODID, "click", "right_click", 0).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD)).withStyle(ChatFormatting.GRAY));
 		} else {
 			final TagFilterComponent component = stack.get(UsefulBackpacksDataComponentTypes.TAG_FILTER_COMPONENT.get());
-			tooltip.add(TooltipCreator.create(this, "configured", 0).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
-			tooltip.add(TooltipCreator.create(this, "configured", 1, Component.literal(component.getTag().location().toString()).withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.GRAY));
-			tooltip.add(TooltipCreator.create(this, "configured", 2, TooltipCreator.create(UsefulBackpacksReference.MODID, "click", "shift_right_click", 0).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(CoreUtil.tooltip(this, "configured", 0).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+			tooltip.add(CoreUtil.tooltip(this, "configured", 1, Component.literal(component.getTag().location().toString()).withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.GRAY));
+			tooltip.add(CoreUtil.tooltip(this, "configured", 2, CoreUtil.tooltip(UsefulBackpacksReference.MODID, "click", "shift_right_click", 0).withStyle(ChatFormatting.ITALIC, ChatFormatting.GOLD)).withStyle(ChatFormatting.GRAY));
 		}
 	}
 	

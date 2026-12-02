@@ -3,7 +3,7 @@ package info.u_team.useful_backpacks.item;
 import java.util.ArrayList;
 import java.util.List;
 
-import info.u_team.u_team_core.util.TooltipCreator;
+import info.u_team.useful_backpacks.core.CoreUtil;
 import info.u_team.useful_backpacks.UsefulBackpacksReference;
 import info.u_team.useful_backpacks.api.Backpack;
 import info.u_team.useful_backpacks.api.Filter;
@@ -51,19 +51,19 @@ public interface AutoPickupBackpack extends Backpack {
 		}
 		
 		if (!filters.isEmpty()) {
-			tooltip.add(TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter", 0).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
+			tooltip.add(CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter", 0).withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC));
 			tooltip.add(CommonComponents.EMPTY);
 			if (!flag.isAdvanced()) {
-				tooltip.add(TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter_not_advanced", 0).withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+				tooltip.add(CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter_not_advanced", 0).withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
 			} else {
-				tooltip.add(TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter_applied", 0).withStyle(ChatFormatting.AQUA));
+				tooltip.add(CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter_applied", 0).withStyle(ChatFormatting.AQUA));
 				
 				filters.stream().filter(filterStack -> filterStack.getItem() instanceof ItemFilterItem).forEach(filterStack -> {
 					final ItemFilterComponent itemComponent = filterStack.get(UsefulBackpacksDataComponentTypes.ITEM_FILTER_COMPONENT.get());
 					if (itemComponent != null && itemComponent.isPresent()) {
-						final MutableComponent component = TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter_applied_item", 0, Component.translatable(itemComponent.getStack().getDescriptionId()).withStyle(ChatFormatting.YELLOW));
+						final MutableComponent component = CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter_applied_item", 0, Component.translatable(itemComponent.getStack().getDescriptionId()).withStyle(ChatFormatting.YELLOW));
 						if (itemComponent.isStrict()) {
-							component.append(" ").append(TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter_applied_item", 1));
+							component.append(" ").append(CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter_applied_item", 1));
 						}
 						component.withStyle(ChatFormatting.GRAY);
 						tooltip.add(component);
@@ -73,7 +73,7 @@ public interface AutoPickupBackpack extends Backpack {
 				filters.stream().filter(filterStack -> filterStack.getItem() instanceof TagFilterItem).forEach(filterStack -> {
 					final TagFilterComponent itemComponent = filterStack.get(UsefulBackpacksDataComponentTypes.TAG_FILTER_COMPONENT.get());
 					if (itemComponent != null && itemComponent.isPresent()) {
-						final MutableComponent component = TooltipCreator.create(UsefulBackpacksReference.MODID, "backpack", "filter_applied_tag", 0, Component.literal(itemComponent.getTag().location().toString()).withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.GRAY);
+						final MutableComponent component = CoreUtil.tooltip(UsefulBackpacksReference.MODID, "backpack", "filter_applied_tag", 0, Component.literal(itemComponent.getTag().location().toString()).withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.GRAY);
 						tooltip.add(component);
 					}
 				});

@@ -1,9 +1,9 @@
 package info.u_team.useful_backpacks.screen;
 
-import info.u_team.u_team_core.gui.elements.ScalableEditBox;
-import info.u_team.u_team_core.screen.UContainerMenuScreen;
+import info.u_team.useful_backpacks.core.client.UContainerMenuScreen;
 import info.u_team.useful_backpacks.UsefulBackpacksReference;
 import info.u_team.useful_backpacks.menu.TagFilterMenu;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -15,7 +15,7 @@ public class TagFilterScreen extends UContainerMenuScreen<TagFilterMenu> {
 	
 	private final Component tagSearchTextComponent;
 	
-	private ScalableEditBox tagTextField;
+	private EditBox tagTextField;
 	private TagFilterTagList tagList;
 	
 	public TagFilterScreen(TagFilterMenu menu, Inventory playerInventory, Component title) {
@@ -28,7 +28,7 @@ public class TagFilterScreen extends UContainerMenuScreen<TagFilterMenu> {
 	protected void init() {
 		super.init();
 		
-		tagTextField = addRenderableWidget(new ScalableEditBox(font, leftPos + 8, topPos + 20, 160, 15, tagTextField, tagSearchTextComponent, 0.75F));
+		tagTextField = addRenderableWidget(new EditBox(font, leftPos + 8, topPos + 20, 160, 15, tagTextField, tagSearchTextComponent));
 		tagTextField.setMaxLength(300);
 		tagTextField.setTooltip(Tooltip.create(tagSearchTextComponent));
 		tagTextField.setResponder(search -> {

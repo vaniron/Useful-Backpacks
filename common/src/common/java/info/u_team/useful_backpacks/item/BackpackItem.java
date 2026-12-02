@@ -2,8 +2,9 @@ package info.u_team.useful_backpacks.item;
 
 import java.util.List;
 
-import info.u_team.u_team_core.item.UItem;
-import info.u_team.u_team_core.util.MenuUtil;
+import net.minecraft.world.item.Item;
+import info.u_team.useful_backpacks.core.DropRestrictedItem;
+import info.u_team.useful_backpacks.core.MenuUtil;
 import info.u_team.useful_backpacks.init.UsefulBackpacksDataComponentTypes;
 import info.u_team.useful_backpacks.inventory.BackpackInventory;
 import info.u_team.useful_backpacks.menu.BackpackMenu;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 
-public class BackpackItem extends UItem implements AutoPickupBackpack {
+public class BackpackItem extends Item implements AutoPickupBackpack, DropRestrictedItem {
 	
 	public static final int DEFAULT_COLOR = 0x816040;
 	
@@ -74,7 +75,7 @@ public class BackpackItem extends UItem implements AutoPickupBackpack {
 	}
 	
 	@Override
-	public boolean shouldPlayUpdateAnimation(ItemStack oldStack, ItemStack newStack) {
+	public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
 		return !ItemStack.isSameItem(oldStack, newStack);
 	}
 	

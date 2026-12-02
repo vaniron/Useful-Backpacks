@@ -1,16 +1,77 @@
 package info.u_team.useful_backpacks.config;
 
-import info.u_team.u_team_core.util.ConfigValueHolder;
-import info.u_team.u_team_core.util.ServiceUtil;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
 
-public abstract class CommonConfig {
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import info.u_team.useful_backpacks.UsefulBackpacksReference;
+import info.u_team.useful_backpacks.core.ConfigValueHolder;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.Util;
+
+/**
+ * Common config stored in config/usefulbackpacks.properties (same file as the U-Team-Core based Fabric version).
+ */
+public class CommonConfig {
 	
-	private static final CommonConfig INSTANCE = ServiceUtil.loadOne(CommonConfig.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(UsefulBackpacksReference.MODID);
+	
+	private static final CommonConfig INSTANCE = new CommonConfig();
 	
 	public static CommonConfig getInstance() {
 		return INSTANCE;
 	}
 	
-	public abstract ConfigValueHolder<Boolean> allowStackingBackpacks();
+	private final ConfigValueHolder<Boolean> allowStackingBackpacks;
+	
+	private final Path path = FabricLoader.getInstance().getConfigDir().resolve(UsefulBackpacksReference.MODID + ".properties");
+	private final Properties properties;
+	
+	private CommonConfig() {
+		properties = new Properties();
+		
+		if (Files.exists(path)) {
+			load();
+		}
+		
+		properties.computeIfAbsent("allowStackingBackpacks", unused -> "true");
+		allowStackingBackpacks = new ConfigValueHolder<>(() -> {
+			return Boolean.valueOf(properties.getProperty("allowStackingBackpacks", "true"));
+		}, value -> {
+			properties.put("allowStackingBackpacks", value.toString());
+			Util.ioPool().submit(this::save);
+		});
+		
+		if (!Files.exists(path)) {
+			save();
+		}
+	}
+	
+	public ConfigValueHolder<Boolean> allowStackingBackpacks() {
+		return allowStackingBackpacks;
+	}
+	
+	private void load() {
+		try (final Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+			properties.load(reader);
+		} catch (final IOException ex) {
+			LOGGER.warn("Could not read property file '" + path.toAbsolutePath() + "'", ex);
+		}
+	}
+	
+	private void save() {
+		try (final BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+			properties.store(writer, "Configuration file for Useful Backpacks mod");
+		} catch (final IOException ex) {
+			LOGGER.warn("Could not write property file '" + path.toAbsolutePath() + "'", ex);
+		}
+	}
 	
 }

@@ -1,3 +1,5 @@
+> **Unofficial standalone Fabric build (branch `1.21.1-fabric-standalone`).** This branch builds only the Fabric version for Minecraft 1.21.1 and does not need U-Team-Core. The used parts of U-Team-Core (Apache-2.0, Team UTeam) were replaced by a small internal `core` package. JEI integration and the Forge/NeoForge builds were removed. It also contains the fix for the backpack item duplication when closing the menu right after a click. Build with `./gradlew build`, the jar is in `build/libs`.
+
 # Useful-Backpacks
 
 [

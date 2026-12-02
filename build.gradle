@@ -1,39 +1,120 @@
+// Standalone Fabric build of Useful Backpacks without a dependency on U-Team-Core.
+// The sources stay in the original common/ and fabric/ directories so upstream changes are easier to compare.
+
 plugins {
-	id "fabric-loom" apply false
-	id "info.u_team.gradle_files"
+	id "fabric-loom"
+}
+
+ext {
+	minecraft_version = "1.21.1"
+	fabric_loader_version = "0.16.9"
+	fabric_api_version = "0.114.0+1.21.1"
+	parchment_mapping = "org.parchmentmc.data:parchment-1.21.1:2024.11.17@zip"
+	trinkets_version = "3.10.0"
+	modmenu_version = "11.0.3"
 }
 
 group = "info.u-team"
-base.archivesName = gradlefiles.archivesName()
-version = gradlefiles.version()
+version = "3.0.2-standalone.1"
+base.archivesName = "useful_backpacks-fabric-${minecraft_version}"
 
-gradlefiles {
-	vendor = "Team UTeam"
-	orderModPublishTasks(gradlefiles.project("neoforge"), gradlefiles.project("forge"), gradlefiles.project("fabric"))
+sourceSets {
+	main {
+		java {
+			srcDirs = [
+				"common/src/common/java",
+				"common/src/common_api/java",
+				"common/src/common_integration/java",
+				"fabric/src/main/java",
+				"fabric/src/integration/java"
+			]
+		}
+		resources {
+			srcDirs = [
+				"common/src/common/resources",
+				"common/src/common_generated/resources",
+				"fabric/src/main/resources",
+				"fabric/src/integration/resources"
+			]
+		}
+	}
 }
 
-ext.commonPom = { pom ->
-	pom.description = "${config.github.name}"
-	pom.url = "https://github.com/MC-U-Team/${config.github.name}"
-	pom.scm {
-		url = "https://github.com/MC-U-Team/${config.github.name}"
-		connection = "scm:git:git://github.com/MC-U-Team/${config.github.name}.git"
-		developerConnection = "scm:git:git@github.com:MC-U-Team/${config.github.name}.git"
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
 	}
-	pom.issueManagement {
-		system = "github"
-		url = "https://github.com/MC-U-Team/${config.github.name}/issues"
-	}
-	pom.licenses {
-		license {
-			name = "Apache License 2.0"
-			url = "https://github.com/MC-U-Team/${config.github.name}/blob/${config.github.branch}/LICENSE"
-			distribution = "repo"
+	withSourcesJar()
+}
+
+loom {
+	accessWidenerPath = file("fabric/src/main/resources/usefulbackpacks.accesswidener")
+
+	runs {
+		client {
+			runDir "run/client"
+			ideConfigGenerated true
+		}
+		server {
+			runDir "run/server"
+			ideConfigGenerated true
 		}
 	}
-	pom.developers {
-		developer {
-			name = "HyCraftHD"
+
+	mixin {
+		defaultRefmapName = "usefulbackpacks.mixins.refmap.json"
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = "UTF-8"
+	options.release = 21
+}
+
+tasks.withType(Jar).configureEach {
+	from("LICENSE") {
+		rename { "${it}_usefulbackpacks" }
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+
+	doLast {
+		fileTree(dir: outputs.files.asPath, include: "**/*.json").each { File file ->
+			file.text = groovy.json.JsonOutput.toJson(new groovy.json.JsonSlurper().parse(file))
 		}
 	}
+}
+
+repositories {
+	maven {
+		url = "https://maven.parchmentmc.org"
+	}
+	maven {
+		url = "https://maven.terraformersmc.com"
+	}
+	maven {
+		url = "https://maven.ladysnake.org/releases"
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings loom.layered() {
+		officialMojangMappings()
+		parchment(parchment_mapping)
+	}
+
+	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+	modCompileOnly "dev.emi:trinkets:${trinkets_version}"
+	modLocalRuntime "dev.emi:trinkets:${trinkets_version}"
+
+	modLocalRuntime "com.terraformersmc:modmenu:${modmenu_version}"
 }

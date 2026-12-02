@@ -1,6 +1,6 @@
 package info.u_team.useful_backpacks.screen;
 
-import info.u_team.u_team_core.screen.UContainerMenuScreen;
+import info.u_team.useful_backpacks.core.client.UContainerMenuScreen;
 import info.u_team.useful_backpacks.UsefulBackpacksReference;
 import info.u_team.useful_backpacks.menu.FilterConfiguratorMenu;
 import net.minecraft.network.chat.Component;

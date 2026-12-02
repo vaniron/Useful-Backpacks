@@ -5,7 +5,6 @@ import com.mojang.math.Axis;
 
 import dev.emi.trinkets.api.SlotReference;
 import dev.emi.trinkets.api.client.TrinketRenderer;
-import info.u_team.u_team_core.util.CastUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -25,7 +24,7 @@ public class TrinketsBackpackRenderer implements TrinketRenderer {
 			return;
 		}
 		
-		TrinketRenderer.translateToChest(poseStack, CastUtil.uncheckedCast(model), player);
+		TrinketRenderer.translateToChest(poseStack, uncheckedCast(model), player);
 		
 		poseStack.mulPose(Axis.XP.rotation(Mth.PI));
 		
@@ -34,6 +33,11 @@ public class TrinketsBackpackRenderer implements TrinketRenderer {
 		poseStack.scale(0.6F, 0.6F, 0.6F);
 		
 		Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, poseStack, bufferSource, livingEntity.level(), 0);
+	}
+	
+	@SuppressWarnings("unchecked")
+	private static <T> T uncheckedCast(Object object) {
+		return (T) object;
 	}
 	
 }

@@ -1,7 +1,7 @@
 package info.u_team.useful_backpacks.menu;
 
-import info.u_team.u_team_core.api.sync.MessageHolder;
-import info.u_team.u_team_core.menu.UContainerMenu;
+import info.u_team.useful_backpacks.core.MessageHolder;
+import info.u_team.useful_backpacks.core.UContainerMenu;
 import info.u_team.useful_backpacks.component.TagFilterComponent;
 import info.u_team.useful_backpacks.init.UsefulBackpacksDataComponentTypes;
 import info.u_team.useful_backpacks.init.UsefulBackpacksMenuTypes;

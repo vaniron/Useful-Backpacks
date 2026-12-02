@@ -1,7 +1,7 @@
 package info.u_team.useful_backpacks.init;
 
-import info.u_team.u_team_core.api.registry.CommonRegister;
-import info.u_team.u_team_core.api.registry.RegistryEntry;
+import info.u_team.useful_backpacks.core.CommonRegister;
+import info.u_team.useful_backpacks.core.RegistryEntry;
 import info.u_team.useful_backpacks.UsefulBackpacksReference;
 import info.u_team.useful_backpacks.component.ItemFilterComponent;
 import info.u_team.useful_backpacks.component.TagFilterComponent;

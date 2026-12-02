@@ -4,8 +4,8 @@ import java.util.List;
 
 import com.google.common.collect.Lists;
 
-import info.u_team.u_team_core.recipeserializer.UShapedRecipeSerializer;
-import info.u_team.u_team_core.util.ColorUtil;
+import info.u_team.useful_backpacks.core.UShapedRecipeSerializer;
+import info.u_team.useful_backpacks.core.CoreUtil;
 import info.u_team.useful_backpacks.init.UsefulBackpacksRecipeSerializers;
 import info.u_team.useful_backpacks.item.BackpackItem;
 import net.minecraft.core.HolderLookup;
@@ -46,7 +46,7 @@ public class BackpackCraftingRecipe extends ShapedRecipe {
 					backpackItem.applyComponentsAndValidate(slotStack.getComponentsPatch()); // Copy tag from existing one including color and inventory if exist
 				} else {
 					if (slotStack.is(ItemTags.WOOL)) {
-						final DyeColor color = ColorUtil.getColorFromWool(item);
+						final DyeColor color = CoreUtil.getColorFromWool(item);
 						if (color != null) {
 							dyeList.add(DyeItem.byColor(color));
 						}

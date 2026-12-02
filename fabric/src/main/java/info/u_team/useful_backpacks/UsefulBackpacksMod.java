@@ -1,7 +1,11 @@
 package info.u_team.useful_backpacks;
 
-import info.u_team.u_team_core.util.annotation.AnnotationManager;
+import info.u_team.useful_backpacks.config.CommonConfig;
+import info.u_team.useful_backpacks.core.MenuMessagePayload;
+import info.u_team.useful_backpacks.init.UsefulBackpacksCommonConstruct;
+import info.u_team.useful_backpacks.integration.trinkets.TrinketsIntegration;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 public class UsefulBackpacksMod implements ModInitializer {
 	
@@ -9,6 +13,13 @@ public class UsefulBackpacksMod implements ModInitializer {
 	
 	@Override
 	public void onInitialize() {
-		AnnotationManager.callAnnotations(MODID);
+		CommonConfig.getInstance();
+		UsefulBackpacksCommonConstruct.construct();
+		MenuMessagePayload.register();
+		
+		if (FabricLoader.getInstance().isModLoaded("trinkets")) {
+			TrinketsIntegration.construct();
+		}
 	}
+	
 }

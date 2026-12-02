@@ -1,0 +1,11 @@
+accessWidener v2 named
+
+# Used by UContainerMenu#getLastSlots
+accessible field net/minecraft/world/inventory/AbstractContainerMenu lastSlots Lnet/minecraft/core/NonNullList;
+
+# Used by UShapedRecipeSerializer
+accessible field net/minecraft/world/item/crafting/ShapedRecipe pattern Lnet/minecraft/world/item/crafting/ShapedRecipePattern;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe result Lnet/minecraft/world/item/ItemStack;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe group Ljava/lang/String;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe category Lnet/minecraft/world/item/crafting/CraftingBookCategory;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe showNotification Z
