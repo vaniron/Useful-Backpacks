@@ -16,4 +16,5 @@ eclipse
 run
 runs
 libs
-logs*.hprof
+logs
+*.hprof
